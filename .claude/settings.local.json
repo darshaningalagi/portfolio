@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(apt list *)",
+      "Read(//usr/bin/**)",
+      "Bash(find / -name \"php\" -type f)",
+      "Bash(sed \"s/getElementById\\('//; s/'\\)//\")",
+      "Read(//tmp/**)",
+      "Read(//home/Darshan/**)",
+      "Bash(find / -iname \"*ex_portfolio*\" -o -iname \"*ex-portfolio*\")",
+      "Bash(curl -sS -o mypic.jpeg \"https://files.claude-code.com/d8123a4f/mypic.jpeg\")",
+      "Bash(php -v)",
+      "Bash(php -r 'echo \"sendmail_path: \" . ini_get\\(\"sendmail_path\"\\) . \"\\\\n\"; echo \"SMTP: \" . ini_get\\(\"SMTP\"\\) . \"\\\\n\"; echo \"smtp_port: \" . ini_get\\(\"smtp_port\"\\) . \"\\\\n\"; echo \"sendmail_from: \" . ini_get\\(\"sendmail_from\"\\) . \"\\\\n\";')",
+      "Read(//usr/local/bin/**)",
+      "Bash(command -v mail sendmail)",
+      "Bash(file /home/Darshan/portfolio/public_html/mypic.*)",
+      "Bash(python3 -c \"import rembg; print\\('rembg', rembg.__version__\\)\")",
+      "Bash(pip install *)",
+      "Bash(python3 -c \"import rembg; print\\('rembg OK', rembg.__version__\\)\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+# =============================================================
+#  DARSHAN // SYSTEM  —  Apache config for PHP shared hosting
+#  Tested for Serverbyt and standard LAMP stacks.
+# =============================================================
+
+# Default document
+DirectoryIndex index.php index.html
+
+# UTF-8
+AddDefaultCharset UTF-8
+
+# Hide server details
+ServerSignature Off
+
+# Disable directory listings
+Options -Indexes
+
+# Custom 404 — falls through to index.php for SPA-style routes.
+ErrorDocument 404 /index.php
+
+# ----- Compression -----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ----- Browser cache (long for static, short for HTML) -----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                 "access plus 30 days"
+  ExpiresByType application/javascript    "access plus 30 days"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/x-icon             "access plus 1 year"
+  ExpiresByType application/json         "access plus 0 seconds"
+  ExpiresByType text/html                "access plus 0 seconds"
+</IfModule>
+
+# ----- Security headers -----
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options          "SAMEORIGIN"
+  Header always set X-Content-Type-Options   "nosniff"
+  Header always set Referrer-Policy          "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy       "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ----- Block direct access to non-public folders -----
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# ----- Pretty URLs (optional) -----
+RewriteEngine On
+
+# Allow direct access to files that exist.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Static assets are served as-is. Everything else is index.php.
+# (No extra routes right now; left here for future expansion.)
+RewriteRule ^$ index.php [L]
